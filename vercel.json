@@ -3,10 +3,6 @@
   "cleanUrls": true,
   "rewrites": [
     {
-      "source": "/presale-sitemap.xml",
-      "destination": "/api/gone"
-    },
-    {
       "source": "/print",
       "destination": "/samsung-qr-print"
     },
@@ -65,17 +61,6 @@
     {
       "source": "/compare",
       "destination": "/compare"
-    }
-  ],
-  "headers": [
-    {
-      "source": "/((?!api/).*)",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=0, s-maxage=3600, stale-while-revalidate=86400"
-        }
-      ]
     }
   ]
 }
