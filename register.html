@@ -242,6 +242,30 @@ button:disabled{background:#cbd5e1;color:#64748b;cursor:not-allowed;}
 
 <!-- 2단계: 명확한 푸시 알림 허용 화면 (누락 없이 필수 표시) -->
 
+
+<section id="installCard" class="card">
+  <h1>바탕화면 아이콘 추가</h1>
+  <div class="guide" style="line-height:1.65;">
+    알림 허용이 완료되었습니다!<br>
+    <b>바탕화면에 안심주차 아이콘</b>을 1초 만에 추가하시면<br>
+    차량 이동 알림과 마트 할인 쿠폰을<br>
+    우회 없이 <b>1번 터치</b>로 바로 확인하실 수 있습니다.
+  </div>
+  <button id="installBtn" type="button" style="background:#026430;font-weight:900;">
+    📲 바탕화면 아이콘 추가하고 등록 완료하기
+  </button>
+  <div id="installGuideBox" style="display:none;margin-top:12px;padding:12px;background:#f0fdf4;border:1.5px solid #16a34a;border-radius:10px;font-size:12.5px;color:#166534;text-align:left;line-height:1.6;">
+    • <b>갤럭시(크롬/삼성인터넷):</b> 우측 메뉴(⋮ 또는 ≡) → <b>[홈 화면에 추가]</b><br>
+    • <b>아이폰(사파리):</b> 하단 공유(□↑) → <b>[홈 화면에 추가]</b>
+    <button type="button" onclick="showCard(completeCard)" style="margin-top:10px;background:#16a34a;font-size:13.5px;padding:10px;">확인 · 등록 완료하기</button>
+  </div>
+  <div style="margin-top:14px;">
+    <a href="javascript:void(0)" id="skipInstallLink" style="font-size:12px;color:#94a3b8;text-decoration:underline;">
+      아이콘 추가가 안 되시나요? 바로 등록 완료하기
+    </a>
+  </div>
+</section>
+
 <section id="pushCard" class="card">
 
   <div style="font-size:44px;margin-bottom:10px;">🔔</div>
@@ -384,6 +408,10 @@ if (!qrCode) {
 
 const registerCard = document.getElementById("registerCard");
 
+const installCard = document.getElementById("installCard");
+const installBtn = document.getElementById("installBtn");
+const installGuideBox = document.getElementById("installGuideBox");
+const skipInstallLink = document.getElementById("skipInstallLink");
 const pushCard = document.getElementById("pushCard");
 
 const completeCard = document.getElementById("completeCard");
@@ -427,11 +455,15 @@ const errorText = document.getElementById("errorText");
 
 
 
-const cards = [registerCard, pushCard, completeCard, errorCard];
+const cards = [
+  installCard,registerCard, pushCard, completeCard, errorCard];
 
 
 
 let ownerPhone = "";
+let deferredInstallPrompt = null;
+window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); deferredInstallPrompt = e; });
+window.addEventListener("appinstalled", () => { deferredInstallPrompt = null; showCard(installCard); });
 
 let ownerPlate = "";
 
@@ -752,21 +784,16 @@ pushBtn.addEventListener("click", async () => {
 if (installBtn) {
   installBtn.addEventListener("click", async () => {
     if (deferredInstallPrompt) {
-      try {
-        deferredInstallPrompt.prompt();
-        await deferredInstallPrompt.userChoice;
-      } catch (e) {}
+      try { deferredInstallPrompt.prompt(); await deferredInstallPrompt.userChoice; } catch (e) {}
       deferredInstallPrompt = null;
       showCard(completeCard);
-    } else {
-      if (installGuideBox) installGuideBox.style.display = "block";
+    } else if (installGuideBox) {
+      installGuideBox.style.display = "block";
     }
   });
 }
 if (skipInstallLink) {
-  skipInstallLink.addEventListener("click", () => {
-    showCard(completeCard);
-  });
+  skipInstallLink.addEventListener("click", () => showCard(completeCard));
 }
 
 (async function start(){
