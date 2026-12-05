@@ -749,6 +749,26 @@ pushBtn.addEventListener("click", async () => {
 
 
 
+if (installBtn) {
+  installBtn.addEventListener("click", async () => {
+    if (deferredInstallPrompt) {
+      try {
+        deferredInstallPrompt.prompt();
+        await deferredInstallPrompt.userChoice;
+      } catch (e) {}
+      deferredInstallPrompt = null;
+      showCard(completeCard);
+    } else {
+      if (installGuideBox) installGuideBox.style.display = "block";
+    }
+  });
+}
+if (skipInstallLink) {
+  skipInstallLink.addEventListener("click", () => {
+    showCard(completeCard);
+  });
+}
+
 (async function start(){
 
   if(!qrCode){
