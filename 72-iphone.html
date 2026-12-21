@@ -349,6 +349,7 @@ button:disabled{background:#cbd5e1;color:#64748b;cursor:not-allowed;}
 
 
 <body>
+<a href="javascript:void(0)" id="platform-back-btn" onclick="(function(){if(document.referrer&&document.referrer.indexOf(location.host)!==-1&&history.length>1){history.back();}else if(location.pathname!=='/'&&location.pathname!=='/index.html'){location.href='/';}else if(history.length>1){history.back();}})()" style="position:fixed;top:12px;left:12px;z-index:9999;background:rgba(15,23,42,0.82);color:#fff;border:1px solid rgba(255,255,255,0.28);padding:7px 13px;border-radius:999px;font-size:12.5px;font-weight:800;text-decoration:none;backdrop-filter:blur(6px);box-shadow:0 4px 12px rgba(0,0,0,0.2);display:inline-flex;align-items:center;gap:4px;">← 뒤로</a>
 
 
 
@@ -356,11 +357,17 @@ button:disabled{background:#cbd5e1;color:#64748b;cursor:not-allowed;}
 
 
 
-<!-- 1단계: 차량번호 & 휴대전화 입력 + 푸시알림 동의 -->
+
+<!-- 1단계: 휴대전화 입력 + 푸시알림 동의 -->
 
 
 
 <section id="registerCard" class="card active">
+<div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-bottom:16px; background:#f1f5f9; padding:5px; border-radius:11px;">
+  <a href="/72?view=caller" style="background:#fff; color:#0f172a; border:1px solid #cbd5e1; padding:9px 6px; border-radius:8px; font-size:13px; font-weight:800; text-decoration:none; text-align:center;">📱 차주 호출 체험</a>
+  <span style="background:#16a34a; color:#fff; padding:9px 6px; border-radius:8px; font-size:13px; font-weight:800; text-align:center;">📋 안심주차 등록 체험</span>
+</div>
+
 
 
 
@@ -380,45 +387,11 @@ button:disabled{background:#cbd5e1;color:#64748b;cursor:not-allowed;}
 
 
 
-    차량번호와 휴대전화번호를 입력해 주세요.
+    휴대전화번호를 입력해 주세요.
 
 
 
   </p>
-
-
-
-
-
-
-
-  <input
-
-
-
-    id="carPlate"
-
-
-
-    type="text"
-
-
-
-    placeholder="차량번호 입력 (예: 12가 3456)"
-
-
-
-    style="text-transform:uppercase;font-weight:700;"
-
-
-
-  >
-
-
-
-
-
-
 
   <input
 
@@ -466,7 +439,7 @@ button:disabled{background:#cbd5e1;color:#64748b;cursor:not-allowed;}
 
     <label style="display:flex;align-items:flex-start;gap:8px;cursor:pointer;font-weight:600;color:#334155;font-size:12.5px;">
       <input type="checkbox" id="agreeMarketing" style="width:18px;height:18px;margin:1px 0 0;flex-shrink:0;accent-color:#0052A4;">
-      <span><b style="color:#0052A4;">[선택]</b> 전담 설계사(제휴사) 보험·생활 혜택 안내(RCS) 수신 및 제3자 제공 동의</span>
+      <span><b style="color:#0052A4;">[선택]</b> 전담 설계사 보험·생활 혜택 웹푸시 알림 수신 동의</span>
     </label>
 
     <div style="margin-top:8px;font-size:11px;color:#64748b;padding-left:26px;line-height:1.45;">
@@ -823,17 +796,6 @@ const completeCard = document.getElementById("completeCard");
 
 
 const errorCard = document.getElementById("errorCard");
-
-
-
-
-
-
-
-const carPlateInput = document.getElementById("carPlate");
-
-
-
 const phoneInput = document.getElementById("phone");
 
 
@@ -896,13 +858,6 @@ const cards = [registerCard, pushCard, completeCard, errorCard];
 
 
 let ownerPhone = "";
-
-
-
-let ownerPlate = "";
-
-
-
 let processing = false;
 
 
@@ -1104,14 +1059,7 @@ async function registerVehicle(token){
 
 
       qr_code: qrCode,
-
-
-
-      car_number: ownerPlate,
-
-
-
-      owner_phone: ownerPhone,
+owner_phone: ownerPhone,
 
 
 
@@ -1188,37 +1136,7 @@ phoneInput.addEventListener("input", event => {
 
 registerBtn.addEventListener("click", () => {
 
-
-
-  ownerPlate = (carPlateInput ? carPlateInput.value.trim() : "");
-
-
-
-  if(!ownerPlate || ownerPlate.length < 4){
-
-
-
-    setStatus(registerStatus, "차량번호를 올바르게 입력해 주세요. (예: 12가 3456)", "error");
-
-
-
-    carPlateInput.focus();
-
-
-
-    return;
-
-
-
-  }
-
-
-
-
-
-
-
-  ownerPhone = normalizePhone(phoneInput.value);
+ownerPhone = normalizePhone(phoneInput.value);
 
 
 
@@ -1259,18 +1177,7 @@ registerBtn.addEventListener("click", () => {
 
 
   }
-
-
-
-
-
-
-
-  localStorage.setItem("wooriapt_my_plate", ownerPlate);
-
-
-
-  localStorage.setItem("wooriapt_my_phone", ownerPhone);
+localStorage.setItem("wooriapt_my_phone", ownerPhone);
 
 
 
@@ -1543,19 +1450,11 @@ pushBtn.addEventListener("click", async () => {
 
 
 
-  const savedPlate = localStorage.getItem("wooriapt_my_plate");
+const savedPhone = localStorage.getItem("wooriapt_my_phone");
 
 
 
-  const savedPhone = localStorage.getItem("wooriapt_my_phone");
-
-
-
-  if(savedPlate && carPlateInput) carPlateInput.value = savedPlate;
-
-
-
-  if(savedPhone && phoneInput) phoneInput.value = formatPhone(savedPhone);
+if(savedPhone && phoneInput) phoneInput.value = formatPhone(savedPhone);
 
 
 

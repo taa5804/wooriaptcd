@@ -151,12 +151,19 @@ button:disabled{background:#cbd5e1;color:#64748b;cursor:not-allowed;}
 
 
 <body>
+<a href="javascript:void(0)" id="platform-back-btn" onclick="(function(){if(document.referrer&&document.referrer.indexOf(location.host)!==-1&&history.length>1){history.back();}else if(location.pathname!=='/'&&location.pathname!=='/index.html'){location.href='/';}else if(history.length>1){history.back();}})()" style="position:fixed;top:12px;left:12px;z-index:9999;background:rgba(15,23,42,0.82);color:#fff;border:1px solid rgba(255,255,255,0.28);padding:7px 13px;border-radius:999px;font-size:12.5px;font-weight:800;text-decoration:none;backdrop-filter:blur(6px);box-shadow:0 4px 12px rgba(0,0,0,0.2);display:inline-flex;align-items:center;gap:4px;">← 뒤로</a>
 
 
 
-<!-- 1단계: 차량번호 & 휴대전화 입력 + 푸시알림 동의 -->
+
+<!-- 1단계: 휴대전화 입력 + 푸시알림 동의 -->
 
 <section id="registerCard" class="card active">
+<div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-bottom:16px; background:#f1f5f9; padding:5px; border-radius:11px;">
+  <a href="/72?view=caller" style="background:#fff; color:#0f172a; border:1px solid #cbd5e1; padding:9px 6px; border-radius:8px; font-size:13px; font-weight:800; text-decoration:none; text-align:center;">📱 차주 호출 체험</a>
+  <span style="background:#16a34a; color:#fff; padding:9px 6px; border-radius:8px; font-size:13px; font-weight:800; text-align:center;">📋 안심주차 등록 체험</span>
+</div>
+
 
   <h1>자동차 QR 등록</h1>
 
@@ -166,25 +173,9 @@ button:disabled{background:#cbd5e1;color:#64748b;cursor:not-allowed;}
 
     차량이동 요청을 받을<br>
 
-    차량번호와 휴대전화번호를 입력해 주세요.
+    휴대전화번호를 입력해 주세요.
 
   </p>
-
-
-
-  <input
-
-    id="carPlate"
-
-    type="text"
-
-    placeholder="차량번호 입력 (예: 12가 3456)"
-
-    style="text-transform:uppercase;font-weight:700;"
-
-  >
-
-
 
   <input
 
@@ -216,7 +207,7 @@ button:disabled{background:#cbd5e1;color:#64748b;cursor:not-allowed;}
 
     <label style="display:flex;align-items:flex-start;gap:8px;cursor:pointer;font-weight:600;color:#334155;font-size:12.5px;">
       <input type="checkbox" id="agreeMarketing" style="width:18px;height:18px;margin:1px 0 0;flex-shrink:0;accent-color:#0052A4;">
-      <span><b style="color:#0052A4;">[선택]</b> 전담 설계사(제휴사) 보험·생활 혜택 안내(RCS) 수신 및 제3자 제공 동의</span>
+      <span><b style="color:#0052A4;">[선택]</b> 전담 설계사 보험·생활 혜택 웹푸시 알림 수신 동의</span>
     </label>
 
     <div style="margin-top:8px;font-size:11px;color:#64748b;padding-left:26px;line-height:1.45;">
@@ -241,30 +232,6 @@ button:disabled{background:#cbd5e1;color:#64748b;cursor:not-allowed;}
 
 
 <!-- 2단계: 명확한 푸시 알림 허용 화면 (누락 없이 필수 표시) -->
-
-
-<section id="installCard" class="card">
-  <h1>바탕화면 아이콘 추가</h1>
-  <div class="guide" style="line-height:1.65;">
-    알림 허용이 완료되었습니다!<br>
-    <b>바탕화면에 안심주차 아이콘</b>을 1초 만에 추가하시면<br>
-    차량 이동 알림과 마트 할인 쿠폰을<br>
-    우회 없이 <b>1번 터치</b>로 바로 확인하실 수 있습니다.
-  </div>
-  <button id="installBtn" type="button" style="background:#026430;font-weight:900;">
-    📲 바탕화면 아이콘 추가하고 등록 완료하기
-  </button>
-  <div id="installGuideBox" style="display:none;margin-top:12px;padding:12px;background:#f0fdf4;border:1.5px solid #16a34a;border-radius:10px;font-size:12.5px;color:#166534;text-align:left;line-height:1.6;">
-    • <b>갤럭시(크롬/삼성인터넷):</b> 우측 메뉴(⋮ 또는 ≡) → <b>[홈 화면에 추가]</b><br>
-    • <b>아이폰(사파리):</b> 하단 공유(□↑) → <b>[홈 화면에 추가]</b>
-    <button type="button" onclick="showCard(completeCard)" style="margin-top:10px;background:#16a34a;font-size:13.5px;padding:10px;">확인 · 등록 완료하기</button>
-  </div>
-  <div style="margin-top:14px;">
-    <a href="javascript:void(0)" id="skipInstallLink" style="font-size:12px;color:#94a3b8;text-decoration:underline;">
-      아이콘 추가가 안 되시나요? 바로 등록 완료하기
-    </a>
-  </div>
-</section>
 
 <section id="pushCard" class="card">
 
@@ -408,20 +375,11 @@ if (!qrCode) {
 
 const registerCard = document.getElementById("registerCard");
 
-const installCard = document.getElementById("installCard");
-const installBtn = document.getElementById("installBtn");
-const installGuideBox = document.getElementById("installGuideBox");
-const skipInstallLink = document.getElementById("skipInstallLink");
 const pushCard = document.getElementById("pushCard");
 
 const completeCard = document.getElementById("completeCard");
 
 const errorCard = document.getElementById("errorCard");
-
-
-
-const carPlateInput = document.getElementById("carPlate");
-
 const phoneInput = document.getElementById("phone");
 
 const agreePrivacy = document.getElementById("agreePrivacy");
@@ -455,18 +413,11 @@ const errorText = document.getElementById("errorText");
 
 
 
-const cards = [
-  installCard,registerCard, pushCard, completeCard, errorCard];
+const cards = [registerCard, pushCard, completeCard, errorCard];
 
 
 
 let ownerPhone = "";
-let deferredInstallPrompt = null;
-window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); deferredInstallPrompt = e; });
-window.addEventListener("appinstalled", () => { deferredInstallPrompt = null; showCard(installCard); });
-
-let ownerPlate = "";
-
 let processing = false;
 
 let serviceWorkerRegistration = null;
@@ -568,10 +519,7 @@ async function registerVehicle(token){
       registration_type: "vehicle",
 
       qr_code: qrCode,
-
-      car_number: ownerPlate,
-
-      owner_phone: ownerPhone,
+owner_phone: ownerPhone,
 
       push_token: token,
 
@@ -614,21 +562,7 @@ phoneInput.addEventListener("input", event => {
 
 registerBtn.addEventListener("click", () => {
 
-  ownerPlate = (carPlateInput ? carPlateInput.value.trim() : "");
-
-  if(!ownerPlate || ownerPlate.length < 4){
-
-    setStatus(registerStatus, "차량번호를 올바르게 입력해 주세요. (예: 12가 3456)", "error");
-
-    carPlateInput.focus();
-
-    return;
-
-  }
-
-
-
-  ownerPhone = normalizePhone(phoneInput.value);
+ownerPhone = normalizePhone(phoneInput.value);
 
   if (!validPhone(ownerPhone)) {
 
@@ -649,12 +583,7 @@ registerBtn.addEventListener("click", () => {
     return;
 
   }
-
-
-
-  localStorage.setItem("wooriapt_my_plate", ownerPlate);
-
-  localStorage.setItem("wooriapt_my_phone", ownerPhone);
+localStorage.setItem("wooriapt_my_phone", ownerPhone);
 
   localStorage.setItem("wooriapt_my_qr", qrCode);
   localStorage.setItem("wooriapt_marketing_consent", (agreeMarketing && agreeMarketing.checked) ? "Y" : "N");
@@ -781,21 +710,6 @@ pushBtn.addEventListener("click", async () => {
 
 
 
-if (installBtn) {
-  installBtn.addEventListener("click", async () => {
-    if (deferredInstallPrompt) {
-      try { deferredInstallPrompt.prompt(); await deferredInstallPrompt.userChoice; } catch (e) {}
-      deferredInstallPrompt = null;
-      showCard(completeCard);
-    } else if (installGuideBox) {
-      installGuideBox.style.display = "block";
-    }
-  });
-}
-if (skipInstallLink) {
-  skipInstallLink.addEventListener("click", () => showCard(completeCard));
-}
-
 (async function start(){
 
   if(!qrCode){
@@ -810,13 +724,9 @@ if (skipInstallLink) {
 
 
 
-  const savedPlate = localStorage.getItem("wooriapt_my_plate");
+const savedPhone = localStorage.getItem("wooriapt_my_phone");
 
-  const savedPhone = localStorage.getItem("wooriapt_my_phone");
-
-  if(savedPlate && carPlateInput) carPlateInput.value = savedPlate;
-
-  if(savedPhone && phoneInput) phoneInput.value = formatPhone(savedPhone);
+if(savedPhone && phoneInput) phoneInput.value = formatPhone(savedPhone);
 
 
 
