@@ -66,7 +66,7 @@ function buildRssXml() {
     { path: "/insurance-promotional-gifts", title: "보험사 판촉물 추천 · 설계사 개척 판촉물 단가·ROI 비교표", desc: "물티슈·각티슈 대비 차주 010 합법 DB를 자동 수집하는 안심주차 QR 판촉물 ROI 분석." },
     { path: "/mart-qr-parking", title: "마트 안심주차 QR 판촉물 · 동네마트 단골 확보 & 20원 RCS 행사 알림", desc: "동네마트 고객 차량 안심주차 QR 배포로 단골 DB 구축 및 20원 RCS 전단지 발송." },
     { path: "/auto-insurance-db", title: "자동차보험 만기 DB 확보 방법 · 아파트 개척영업 합법 가망고객 수집", desc: "외부 유료 DB 대신 장당 500원 안심주차 QR로 단독 자차 보유 가망고객 DB를 수집하는 방법." },
-    { path: "/ga-branch-erp", title: "GA 지점장·보험 영업팀장 ERP · 25명 팀원 DB 승계 & 리크루팅", desc: "지점 초도 1,000장 발주 시 25명 팀원 전용 통합 ERP 무료 제공 및 DB 자산 승계." },
+    { path: "/ga-branch-erp", title: "GA 지점장·보험 영업팀장 ERP · 25명 팀원 DB 승계 & 리크루팅", desc: "지점 초도 1,100장 발주 시 25명 팀원 전용 통합 ERP 무료 제공 및 DB 자산 승계." },
     { path: "/car-privacy-guide", title: "차량 전화번호 노출 위험 & 스미싱 예방 · 주차번호판 대안 비교", desc: "차량 앞유리 010 번호 노출로 인한 스미싱·개인정보 침해 예방을 위한 QR 안심주차 가이드." },
     { path: "/webpush-vs-lms", title: "대량문자 비용 절감 · LMS/알리고(35원) vs RCS 문자(20원) 계산기", desc: "통신사 공식 20원(VAT포함) RCS 브랜드 메시지로 문자 마케팅 비용을 절감하는 비교 계산기." },
     { path: "/search", title: "전국 30대 보험사·GA 판촉물 & 안심주차 QR 번호판 솔루션 허브", desc: "삼성화재, DB손해보험, 현대해상, KB손해보험, 메리츠화재, 프라임에셋 등 30대 보험사·GA 맞춤 도입 허브." },
@@ -76,7 +76,7 @@ function buildRssXml() {
   for (const ins of INSURERS) {
     rssItems.push({
       path: `/insure-${ins.slug}`,
-      title: `${ins.name} 판촉물 추천 · 안심주차 QR 번호판 지점 1,000장 도입 가이드`,
+      title: `${ins.name} 판촉물 추천 · 안심주차 QR 번호판 지점 1,100장 도입 가이드`,
       desc: `${ins.name} 지점장·영업팀장을 위한 안심주차 QR 판촉물 및 합법 차주 DB 확보 솔루션.`
     });
   }
